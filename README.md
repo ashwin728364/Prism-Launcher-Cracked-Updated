@@ -49,7 +49,7 @@ Server access depends on the server’s authentication requirements and your acc
 1. Clone the repository and initialize its submodules:
 
    ```bash
-   git clone --recurse-submodules <repository-url>
+   git clone --recurse-submodules https://github.com/ashwin728364/Prism-Launcher-Cracked-Updated
    ```
 
 2. Install the required toolchain and libraries using the [Prism Launcher Build Guide](https://prismlauncher.org/wiki/development/build-instructions/).
