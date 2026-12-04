@@ -47,7 +47,14 @@ jobs:
           java-version: 17
 
       - name: Build Prism Launcher
-        run: build.bat %BUILD_TYPE%
+        run: |
+          if not exist "%VCToolsInstallDir%include\vcruntime.h" (
+            echo ERROR: MSVC C++ headers are missing: "%VCToolsInstallDir%include\vcruntime.h"
+            echo Install the MSVC x64/x86 build tools component in Visual Studio Installer.
+            exit /b 1
+          )
+          set "INCLUDE=%VCToolsInstallDir%include;%WindowsSdkDir%Include\%WindowsSDKVersion%ucrt;%WindowsSdkDir%Include\%WindowsSDKVersion%shared;%WindowsSdkDir%Include\%WindowsSDKVersion%um;%WindowsSdkDir%Include\%WindowsSDKVersion%winrt;%WindowsSdkDir%Include\%WindowsSDKVersion%cppwinrt;%INCLUDE%"
+          call build.bat %BUILD_TYPE%
 
       - name: Install portable package
         run: |
