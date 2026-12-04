@@ -44,6 +44,17 @@ This release is packaged for Windows x86_64.
 
 Server access depends on the server’s authentication requirements and your account. Offline profiles may not work on authenticated servers. Skin support varies by account type and installed mods.
 
+## Build from source
+
+For Windows x86_64, install the build tools and dependencies listed in the [Prism Launcher build instructions](https://prismlauncher.org/wiki/development/build-instructions/), then:
+
+1. Clone this repository, including its submodules.
+2. Open the repository in your preferred CMake-compatible IDE or terminal.
+3. Configure a Release build using the project’s CMake configuration.
+4. Build the project and find the output in the configured build directory.
+
+Build steps and dependencies may change. Check the repository’s CMake files and upstream instructions for current details.
+
 ## Credits
 
 Based on [Prism Launcher](https://github.com/PrismLauncher/PrismLauncher). Thanks to the upstream contributors and the authors of the third-party libraries included in this project.
