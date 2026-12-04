@@ -2,7 +2,7 @@
 
 # PrismLauncher Cracked
 
-**A portable fork of Prism Launcher which is cracked for Windows x86_64.**
+**A portable, cracked fork of Prism Launcher built for 64-bit Windows.**
 
 [**Download the latest release**](./releases) · [**License: GPL-3.0**](./LICENSE)
 
@@ -30,7 +30,8 @@ Feature availability can vary by build and supported services.
 2. Download the latest Windows x86_64 portable ZIP.
 3. Extract it to a folder where you have write access.
 4. Run `prismlauncher.exe` and follow the setup prompts.
-5. Select **Add Instance** to create a game instance.
+5. Go to Accounts > Manage Accounts > Add Offline to set up your account
+6. Select **Add Instance** to create a game instance.
 
 ## Other operating systems
 
