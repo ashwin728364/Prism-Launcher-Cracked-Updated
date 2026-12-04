@@ -86,7 +86,7 @@
   </action>
   <action name="actionAddMicrosoft">
    <property name="text">
-    <string>&amp;Add Microsoft</string>
+    <string>Add &amp;Account</string>
    </property>
   </action>
   <action name="actionAddOffline">

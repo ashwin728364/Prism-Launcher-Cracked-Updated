@@ -6,7 +6,7 @@ set(VCPKG_BUILD_TYPE release)
 
 # HACK(@getchoo): We run into ABI compat issues when our dependencies aren't built with ASAN, but the main binary is
 # So enable ASAN here too we know the launcher is using it
-set(VCPKG_ENV_PASSTHROUGH DEBUG_ADDRESS_SANITIZER)
+set(VCPKG_ENV_PASSTHROUGH DEBUG_ADDRESS_SANITIZER PATH LIB)
 if(DEFINED ENV{DEBUG_ADDRESS_SANITIZER})
     if (CMAKE_CXX_COMPILER_FRONTEND_VARIANT STREQUAL "MSVC")
         set(ASAN_FLAGS "/fsanitize=address /Oy-")
