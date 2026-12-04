@@ -2,53 +2,46 @@
 
 # PrismLauncher Cracked
 
-**An unofficial portable fork of Prism Launcher for Windows x86_64.**
+**A portable community fork of Prism Launcher for Windows x86_64.**
 
-[**Download the latest release →**](./releases)
+[**Download the latest release**](./releases) · [**License: GPL-3.0**](./LICENSE)
 
-| Build | Platform | License |
-|:---|:---|:---|
-| Portable ZIP | Windows x86_64 | [GPL-3.0](./LICENSE) |
+---
 
 > [!WARNING]
-> This is an independent fork. It is not affiliated with or endorsed by [Prism Launcher](https://prismlauncher.org) or MultiMC. Do not seek support for this fork in their official channels.
+> This is an unofficial project. It is not affiliated with or endorsed by [Prism Launcher](https://prismlauncher.org) or MultiMC. Please direct support requests to this repository.
 >
-> Offline profiles do not authenticate with Microsoft services and may not work with servers that require an authenticated account. Use an account and game files you are authorized to access.
+> Offline profiles cannot authenticate with Microsoft services and may not work on servers that require an authenticated account. Use accounts and game files you are authorized to access.
 
-## Features
+## What’s included
 
-- **Portable build** — Extract the ZIP and run the launcher from a writable folder.
-- **Instance management** — Keep game versions, saves, resource packs, and settings separate.
-- **Mod and modpack support** — Manage supported content from Modrinth and CurseForge.
-- **Mod loader support** — Install supported loaders, including Fabric, Forge, NeoForge, Quilt, and LiteLoader.
-- **Per-instance controls** — Configure Java runtimes, memory allocation, and JVM arguments.
-- **Customization** — Use compatible community themes and icon packs.
+- **Portable ZIP** for 64-bit Windows
+- **Instance management** for separate versions, mods, saves, and settings
+- **Mod and modpack support** through supported services
+- **Mod loader support** for Fabric, Forge, NeoForge, Quilt, and LiteLoader
+- **Instance-specific settings** for Java, memory, and JVM arguments
+- **Theme and icon support** compatible with Prism Launcher
 
-Feature availability may vary by build and supported services.
+Feature availability can vary by build and supported services.
 
 ## Download and setup
 
-Builds are distributed as a portable ZIP for 64-bit Windows.
-
-| Package | Architecture | Requirements |
-|:---|:---|:---|
-| Portable ZIP | Windows x86_64 | Windows 10 or Windows 11, 64-bit |
-
-1. Download the ZIP from [Releases](./releases).
-2. Extract it to a folder where you have write access.
-3. Run `prismlauncher.exe` and follow the setup prompts.
-4. Select **Add Instance**, then choose a Minecraft version and supported mod loader.
+1. Open [Releases](./releases).
+2. Download the latest Windows x86_64 portable ZIP.
+3. Extract it to a folder where you have write access.
+4. Run `prismlauncher.exe` and follow the setup prompts.
+5. Select **Add Instance** to create a game instance.
 
 ## Multiplayer and skins
 
-Server access depends on the server’s authentication requirements and your account. Offline profiles may not work on authenticated servers. Skin availability depends on the account type and installed mods.
+Server access depends on the server’s authentication requirements and your account. Offline profiles may not work on authenticated servers. Skin support varies by account type and installed mods.
 
-## Building from source
+## Credits
 
-Building on Windows x86_64 requires Visual Studio 2022, CMake 3.22 or newer, Ninja, and Qt 6.
+Based on [Prism Launcher](https://github.com/PrismLauncher/PrismLauncher). Thanks to the upstream contributors and the authors of the third-party libraries included in this project.
 
-```powershell
-git clone --recursive <your-repository-url>
-cd <your-repository-folder>
-cmake -B build -G Ninja -DCMAKE_BUILD_TYPE=Release
-cmake --build build
+This is an independent fork and is not endorsed by Prism Launcher or MultiMC.
+
+## License
+
+Licensed under **GNU GPL-3.0**. See [`LICENSE`](./LICENSE) and retain applicable upstream copyright notices and third-party license terms.
