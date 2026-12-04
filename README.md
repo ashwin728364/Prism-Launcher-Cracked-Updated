@@ -61,7 +61,6 @@ Server access depends on the server’s authentication requirements and your acc
    ```bat
    build.bat Release
    ```
-
 5. The script configures and builds the Release version, then stages the Qt runtime files. Find the executable in the configured build directory.
 
 Build steps and dependencies may change. Check the repository’s CMake files and upstream instructions for current details.
