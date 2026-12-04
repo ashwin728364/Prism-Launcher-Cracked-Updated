@@ -48,10 +48,25 @@ Server access depends on the server’s authentication requirements and your acc
 
 For Windows x86_64, install the build tools and dependencies listed in the [Prism Launcher build instructions](https://prismlauncher.org/wiki/development/build-instructions/), then:
 
-1. Clone this repository, including its submodules.
-2. Open the repository in your preferred CMake-compatible IDE or terminal.
-3. Configure a Release build using the project’s CMake configuration.
-4. Build the project and find the output in the configured build directory.
+# Building Prism Launcher on Windows
+
+1. Clone the repository and initialize its submodules:
+
+   ```bash
+   git clone --recurse-submodules <repository-url>
+   ```
+
+2. Install the required toolchain and libraries using the [Prism Launcher Build Guide](https://prismlauncher.org/wiki/development/build-instructions/).
+
+3. Open **Developer Command Prompt for Visual Studio** with the x64 MSVC toolchain enabled.
+
+4. From the repository root, run:
+
+   ```bat
+   build.bat Release
+   ```
+
+5. The script configures and builds the Release version, then stages the Qt runtime files. Find the executable in the configured build directory.
 
 Build steps and dependencies may change. Check the repository’s CMake files and upstream instructions for current details.
 
