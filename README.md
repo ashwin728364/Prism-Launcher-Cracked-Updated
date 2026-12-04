@@ -32,6 +32,13 @@ Feature availability can vary by build and supported services.
 4. Run `prismlauncher.exe` and follow the setup prompts.
 5. Select **Add Instance** to create a game instance.
 
+## Other operating systems
+
+This release is packaged for Windows x86_64.
+
+- **Linux and macOS:** You may be able to run the Windows build with [Wine](https://www.winehq.org/), but this is **untested**. Compatibility and performance are not guaranteed.
+- **Native builds:** See the [other repository](OTHER_REPOSITORY_URL) for builds intended for additional operating systems.
+
 ## Multiplayer and skins
 
 Server access depends on the server’s authentication requirements and your account. Offline profiles may not work on authenticated servers. Skin support varies by account type and installed mods.
