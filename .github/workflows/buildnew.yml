@@ -1,0 +1,81 @@
+name: Build Prism Launcher Portable
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+on:
+  merge_group:
+    types: [checks_requested]
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      build-type:
+        description: Build configuration
+        type: choice
+        options: [Release, Debug, RelWithDebInfo]
+        default: Release
+
+permissions: {}
+
+jobs:
+  build-windows-portable:
+    name: Build Windows portable
+    runs-on: windows-2022
+    permissions:
+      contents: read
+      packages: write
+
+    env:
+      ARTIFACT_NAME: Windows-MSVC-Qt6
+      BUILD_PLATFORM: official
+      BUILD_TYPE: ${{ inputs.build-type || 'Release' }}
+      CMAKE_PRESET: ci
+
+    steps:
+      - name: Checkout Prism Launcher
+        uses: actions/checkout@v7
+        with:
+          submodules: true
+
+      - name: Setup dependencies
+        id: setup-dependencies
+        uses: ./.github/actions/setup-dependencies
+        with:
+          build-type: ${{ env.BUILD_TYPE }}
+          artifact-name: ${{ env.ARTIFACT_NAME }}
+          vcvars-arch: amd64
+          qt-version: 6.11.2
+
+      - name: Configure
+        shell: bash
+        run: cmake --preset "$CMAKE_PRESET" -D VCPKG_HOST_TRIPLET="$VCPKG_TRIPLET" -D VCPKG_TARGET_TRIPLET="$VCPKG_TRIPLET"
+
+      - name: Build
+        shell: bash
+        run: cmake --build --preset "$CMAKE_PRESET" --config "$BUILD_TYPE" --parallel
+
+      - name: Install portable package
+        shell: pwsh
+        run: |
+          cmake --install build --config "$env:BUILD_TYPE" --prefix install
+          New-Item -ItemType Directory -Force install-portable | Out-Null
+          Copy-Item install\* install-portable\ -Recurse -Force
+          cmake --install build --config "$env:BUILD_TYPE" --prefix install-portable --component portable
+
+      - name: Create ZIP and SHA-256 checksum
+        shell: pwsh
+        run: |
+          $zip = "PrismLauncher-Windows-Portable-$env:BUILD_TYPE.zip"
+          Compress-Archive -Path install-portable\* -DestinationPath $zip -CompressionLevel Optimal
+          $hash = (Get-FileHash -LiteralPath $zip -Algorithm SHA256).Hash.ToLowerInvariant()
+          "$hash  $zip" | Set-Content -Encoding ascii "$zip.sha256"
+
+      - name: Upload portable build and checksum
+        uses: actions/upload-artifact@v7
+        with:
+          name: PrismLauncher-Windows-Portable-${{ github.sha }}
+          path: |
+            PrismLauncher-Windows-Portable-*.zip
+            PrismLauncher-Windows-Portable-*.zip.sha256
+          if-no-files-found: error
