@@ -2,7 +2,7 @@
 
 # PrismLauncher Cracked
 
-**A portable community fork of Prism Launcher for Windows x86_64.**
+**A portable fork of Prism Launcher which is cracked for Windows x86_64.**
 
 [**Download the latest release**](./releases) · [**License: GPL-3.0**](./LICENSE)
 
@@ -37,7 +37,7 @@ Feature availability can vary by build and supported services.
 This release is packaged for Windows x86_64.
 
 - **Linux and macOS:** You may be able to run the Windows build with [Wine](https://www.winehq.org/), but this is **untested**. Compatibility and performance are not guaranteed.
-- **Native builds:** See the [other repository](OTHER_REPOSITORY_URL) for builds intended for additional operating systems.
+- **Native builds:** See the [This Repository (NOT_UPDATED)](https://github.com/Diegiwg/PrismLauncher-Cracked) for builds intended for additional operating systems.
 
 ## Multiplayer and skins
 
