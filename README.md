@@ -2,72 +2,53 @@
 
 # PrismLauncher Cracked
 
-An unofficial portable fork of Prism Launcher for **Windows x86_64** enabling offline accounts without Microsoft authentication.
+**An unofficial portable fork of Prism Launcher for Windows x86_64.**
 
-**[Download Portable for Windows (x86_64) »](./releases)**
+[**Download the latest release →**](./releases)
 
-**Build:** Portable | **Platform:** Windows x86_64 | **License:** [GPL-3.0](./LICENSE)
+| Build | Platform | License |
+|:---|:---|:---|
+| Portable ZIP | Windows x86_64 | [GPL-3.0](./LICENSE) |
 
----
-
-> **IMPORTANT — Unofficial Fork Notice**
-> - This project is an independent fork and is not affiliated with or endorsed by the official [Prism Launcher](https://prismlauncher.org) or MultiMC projects.
-> - Do not report issues or request support in official Prism Launcher channels.
-> - **Do not sign in with an official Microsoft account** in modified builds.
-
----
+> [!WARNING]
+> This is an independent fork. It is not affiliated with or endorsed by [Prism Launcher](https://prismlauncher.org) or MultiMC. Do not seek support for this fork in their official channels.
+>
+> Offline profiles do not authenticate with Microsoft services and may not work with servers that require an authenticated account. Use an account and game files you are authorized to access.
 
 ## Features
 
-- **Unrestricted Offline Accounts** — Create and launch local offline profiles without online account verification.
-- **Fully Portable** — Self-contained folder structure with no installation required; stores all instances, accounts, and settings locally.
-- **Isolated Instances** — Manage separate installations, saves, resource packs, and configurations per Minecraft version.
-- **Mod and Modpack Integration** — Browse, install, and update mods and modpacks directly from Modrinth and CurseForge.
-- **Mod Loader Support** — Built-in installation support for Fabric, Forge, NeoForge, Quilt, and LiteLoader.
-- **Custom Themes** — Compatible with community themes and icon packs from [PrismLauncher/Themes](https://github.com).
-- **Per-Instance Java and Memory Control** — Assign specific Java runtimes, JVM arguments, and RAM allocations to individual instances.
+- **Portable build** — Extract the ZIP and run the launcher from a writable folder.
+- **Instance management** — Keep game versions, saves, resource packs, and settings separate.
+- **Mod and modpack support** — Manage supported content from Modrinth and CurseForge.
+- **Mod loader support** — Install supported loaders, including Fabric, Forge, NeoForge, Quilt, and LiteLoader.
+- **Per-instance controls** — Configure Java runtimes, memory allocation, and JVM arguments.
+- **Customization** — Use compatible community themes and icon packs.
 
----
+Feature availability may vary by build and supported services.
 
-## Download and Setup (Windows x86_64 Portable)
+## Download and setup
 
-Builds are distributed exclusively as a **portable `.zip` archive for 64-bit Windows (`x86_64`)** on the [Releases](./releases) page:
+Builds are distributed as a portable ZIP for 64-bit Windows.
 
-| Package | Architecture | System Requirements |
-| :--- | :--- | :--- |
-| **Portable (`.zip`)** | Windows `x86_64` | Windows 10 (1809 or newer) / Windows 11 (64-bit) |
+| Package | Architecture | Requirements |
+|:---|:---|:---|
+| Portable ZIP | Windows x86_64 | Windows 10 or Windows 11, 64-bit |
 
-### Setup Steps
-1. Download the portable `.zip` archive from the [Releases](./releases) page.
-2. Extract the archive into a dedicated folder (avoid extracting into `Program Files` so the launcher can write its portable data).
-3. Run `prismlauncher.exe` inside the extracted folder and complete the initial setup wizard (language, theme, and Java detection).
-4. Open **Accounts** in the top-right corner, select **Add Offline**, and enter a username.
-5. Click **Add Instance** to select a Minecraft version and mod loader, then click **Launch**.
+1. Download the ZIP from [Releases](./releases).
+2. Extract it to a folder where you have write access.
+3. Run `prismlauncher.exe` and follow the setup prompts.
+4. Select **Add Instance**, then choose a Minecraft version and supported mod loader.
 
----
+## Multiplayer and skins
 
-## Multiplayer and Skins
+Server access depends on the server’s authentication requirements and your account. Offline profiles may not work on authenticated servers. Skin availability depends on the account type and installed mods.
 
-- **Multiplayer:** Offline accounts can join local LAN worlds and servers configured with `online-mode=false`.
-- **Custom Skins:** Offline accounts default to standard Steve/Alex skins. To use custom skins in-game, install a client-side mod such as CustomSkinLoader.
+## Building from source
 
----
-
-## Building from Source (Windows x86_64)
-
-Building natively on Windows `x86_64` requires Visual Studio 2022 (MSVC C++17), CMake `>= 3.22`, Ninja, and Qt 6:
+Building on Windows x86_64 requires Visual Studio 2022, CMake 3.22 or newer, Ninja, and Qt 6.
 
 ```powershell
-git clone --recursive <your-repo-url>
-cd <your-repo-folder>
+git clone --recursive <your-repository-url>
+cd <your-repository-folder>
 cmake -B build -G Ninja -DCMAKE_BUILD_TYPE=Release
 cmake --build build
-```
-
-Refer to the [Prism Launcher Windows Build Instructions](https://prismlauncher.orgwiki/development/build-instructions/) for full toolchain and dependency setup details.
-
----
-
-## License
-
-This project is licensed under the **GNU General Public License v3.0 (GPL-3.0)**. See the [LICENSE](./LICENSE) file for details.
