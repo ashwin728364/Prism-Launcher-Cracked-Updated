@@ -44,10 +44,6 @@ This release is packaged for Windows x86_64.
 
 Server access depends on the server’s authentication requirements and your account. Offline profiles may not work on authenticated servers. Skin support varies by account type and installed mods.
 
-## Build from source
-
-For Windows x86_64, install the build tools and dependencies listed in the [Prism Launcher build instructions](https://prismlauncher.org/wiki/development/build-instructions/), then:
-
 # Building Prism Launcher on Windows
 
 1. Clone the repository and initialize its submodules:
