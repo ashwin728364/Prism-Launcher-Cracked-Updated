@@ -38,6 +38,17 @@ jobs:
         with:
           submodules: true
 
+      - name: Use Git for Windows Bash
+        shell: pwsh
+        run: |
+          $gitExe = (Get-Command git.exe -ErrorAction Stop).Source
+          $gitRoot = Split-Path (Split-Path $gitExe -Parent) -Parent
+          $gitBin = Join-Path $gitRoot 'bin'
+          if (-not (Test-Path (Join-Path $gitBin 'bash.exe'))) {
+            throw "Git Bash not found at $(Join-Path $gitBin 'bash.exe'). Install Git for Windows on the runner."
+          }
+          Add-Content -Path $env:GITHUB_PATH -Value $gitBin
+
       - name: Setup dependencies
         id: setup-dependencies
         uses: ./.github/actions/setup-dependencies
