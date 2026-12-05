@@ -26,7 +26,7 @@ Feature availability can vary by build and supported services.
 
 ## Download and setup
 
-1. Open [Releases](./releases).
+1. Open [Releases](./releases). Or open the [latest successful build in actions](https://github.com/ashwin728364/Prism-Launcher-Cracked-Updated/actions/runs/47481553018)
 2. Download the latest Windows x86_64 portable ZIP.
 3. Extract it to a folder where you have write access.
 4. Run `prismlauncher.exe` and follow the setup prompts.
