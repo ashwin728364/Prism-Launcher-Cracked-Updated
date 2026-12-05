@@ -48,6 +48,8 @@ jobs:
 
       - name: Build Prism Launcher
         run: |
+          call "%VSINSTALLDIR%VC\Auxiliary\Build\vcvarsall.bat" x64
+          if errorlevel 1 exit /b 1
           if not exist "%VCToolsInstallDir%include\vcruntime.h" (
             echo ERROR: MSVC C++ headers are missing: "%VCToolsInstallDir%include\vcruntime.h"
             echo Install the MSVC x64/x86 build tools component in Visual Studio Installer.
