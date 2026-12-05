@@ -89,7 +89,7 @@ if defined RETRY_CLEAN_CONFIG (
 if errorlevel 1 goto :failed
 
 echo Building Prism Launcher ^(%BUILD_CONFIG%^)...
-cmake --build --preset default --config "%BUILD_CONFIG%" --parallel
+cmake --build --preset default --config "%BUILD_CONFIG%" --parallel 2
 if errorlevel 1 goto :failed
 
 rem Copy Qt DLLs and plugins next to the executable so it can run outside Qt's bin folder.

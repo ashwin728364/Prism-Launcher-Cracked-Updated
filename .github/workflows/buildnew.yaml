@@ -24,6 +24,7 @@ jobs:
 
     env:
       BUILD_TYPE: ${{ inputs.build-type || 'Release' }}
+      VCPKG_MAX_CONCURRENCY: 2
 
     defaults:
       run:
