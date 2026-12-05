@@ -46,6 +46,9 @@ jobs:
           distribution: zulu
           java-version: 17
 
+      - name: Pass MSVC headers through to vcpkg
+        run: echo set(VCPKG_ENV_PASSTHROUGH DEBUG_ADDRESS_SANITIZER PATH LIB INCLUDE CL)>>cmake\vcpkg-triplets\x64-windows.cmake
+
       - name: Build Prism Launcher
         run: |
           call "%VSINSTALLDIR%VC\Auxiliary\Build\vcvarsall.bat" x64
